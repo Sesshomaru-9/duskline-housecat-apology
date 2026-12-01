@@ -15,7 +15,20 @@ SENTENCE = (
 )
 
 
+def _validate_entry(text: str) -> None:
+    """Guard the competition gate: 1-200 chars, one single sentence."""
+    if not (1 <= len(text) <= 200):
+        raise ValueError(f"entry must be 1-200 characters, got {len(text)}")
+    if text.count(".") != 1 or not text.endswith("."):
+        raise ValueError("entry must be exactly one sentence")
+
+
 def main() -> int:
+    try:
+        _validate_entry(SENTENCE)
+    except ValueError as exc:
+        print(f"invalid entry: {exc}", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     try:
         os.makedirs(out_dir, exist_ok=True)
